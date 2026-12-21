@@ -62,11 +62,6 @@ jobs:
     needs: GetLatestVersion
     container: archlinux:latest
     steps:
-      - name: Checkout local
-        uses: actions/checkout@v6.0.2
-        with:
-          repository: ${{ github.repository }}
-
       - name: System update
         run: pacman -Syu --noconfirm
       - name: Install sudo, git and compile dependencies
@@ -74,6 +69,11 @@ jobs:
           # openssh required for creating the ssh aur config
           # base-devel includes build dependencies (fakeroot, make, gcc, pkgconf)
           pacman -Syq base-devel openssh git --noconfirm
+      
+      - name: Checkout local
+        uses: actions/checkout@v6.0.2
+        with:
+          repository: ${{ github.repository }}
 
       - name: Setup build user
         run: |
