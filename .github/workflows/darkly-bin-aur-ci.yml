@@ -65,20 +65,21 @@ jobs:
     needs: GetLatestVersion
     container: archlinux:latest
     steps:
+      - name: System update
+        run: pacman -Syu --noconfirm
+
+      - name: Install sudo, git and compile dependencies
+        run: |
+          # openssh required for creating the ssh aur config
+          # base-devel includes build dependencies (fakeroot, make, gcc, pkgconf)
+          pacman -Syq base-devel openssh git --noconfirm
+
       - name: Checkout local
         uses: actions/checkout@v6.0.2
         with:
           repository: ${{ github.repository }}
           sparse-checkout: .github/assets
           sparse-checkout-cone-mode: false
-
-      - name: System update
-        run: pacman -Syu --noconfirm
-      - name: Install sudo, git and compile dependencies
-        run: |
-          # openssh required for creating the ssh aur config
-          # base-devel includes build dependencies (fakeroot, make, gcc, pkgconf)
-          pacman -Syq base-devel openssh git --noconfirm
 
       - name: Setup build user
         run: |
@@ -121,18 +122,26 @@ jobs:
 
           latest_tag=$(echo ${{ needs.GetLatestVersion.outputs.VERSION }}| sed 's/v//')
 
-          cp $GITHUB_WORKSPACE/.github/assets/darkly-bin/PKGBUILD.template /tmp/darkly-bin/PKGBUILD
-          cp $GITHUB_WORKSPACE/.github/assets/darkly-bin/.SRCINFO.template /tmp/darkly-bin/.SRCINFO
-        
+          cp $GITHUB_WORKSPACE/.github/assets/PKGBUILD.template /tmp/darkly-bin/PKGBUILD
+          cp $GITHUB_WORKSPACE/.github/assets/.SRCINFO.template /tmp/darkly-bin/.SRCINFO
+
           sed -i 's/${version}/'${latest_tag}'/' /tmp/darkly-bin/PKGBUILD
           sed -i 's/${version}/'${latest_tag}'/' /tmp/darkly-bin/.SRCINFO
           sed -i 's/darkly-${version}/darkly-'${latest_tag}'/' /tmp/darkly-bin/.SRCINFO
-          
+
           sha256sum_darkly_bin=$(curl -Ls  https://github.com/$REPO_DEV/$REPO_NAME/releases/download/v${latest_tag}/darkly-${latest_tag}-x86_64.pkg.zst | sha256sum | awk {'print $1'})
 
-          sed -i 's/${sha256sums}/'${sha256sum_darkly_bin}'/' /tmp/darkly-bin/PKGBUILD
-          sed -i 's/${sha256sums}/'${sha256sum_darkly_bin}'/' /tmp/darkly-bin/.SRCINFO
+          sed -i 's/${sha256sums}/'${sha256sum_darkly_bin}'/' /tmp/darkly-bin/PKGBUILD && cp /tmp/darkly-bin/PKGBUILD $GITHUB_WORKSPACE
+          sed -i 's/${sha256sums}/'${sha256sum_darkly_bin}'/' /tmp/darkly-bin/.SRCINFO && cp /tmp/darkly-bin/.SRCINFO $GITHUB_WORKSPACE
           chown -R builduser:builduser /tmp/darkly-bin
+
+          git config --global --add safe.directory $GITHUB_WORKSPACE
+
+          git config --global user.name $GIT_USER
+          git config --global user.email ecto1@duck.com
+          git add PKGBUILD .SRCINFO
+          git commit --allow-empty -m "[Darkly-bin AUR CI]: Update PKGBUILD"
+          git push --force -v
 
       - name: Print pkgbuild & .srcinfo
         run: |
@@ -148,14 +157,39 @@ jobs:
         run: |
           sudo -u builduser bash -c 'cd /tmp/darkly-bin; makepkg -s --noconfirm; test $? -eq 0 && touch /tmp/.darklybin-build'
           echo "DARKLY_BIN_MODIFIED=$(git -C /tmp/darkly-bin status -s PKGBUILD | wc -l)" >> "$GITHUB_ENV"
-
-      - name: Publish AUR package darkly-bin
-        if: env.DARKLY_BIN_MODIFIED == 1
+      - name: Check update required
         run: |
-          echo "Changes found, publish required."
-          if [ -f  /tmp/.darklybin-build ]; then
-            sudo -u builduser bash -c 'cd /tmp/darkly-bin; git remote add aur "ssh://aur@aur.archlinux.org/darkly-bin.git"; \
-            git config --global user.name ${{ env.GIT_USER}}
-            git config --global user.email ${{ env.GIT_EMAIL}}
-            git add -fv PKGBUILD .SRCINFO && git commit -m "[GitHub DeltaCopy/darkly-bin-aur-ci]: Version ${{ env.RELEASE_VERSION }}" && git push -v aur master'
-          fi
+          case ${{ env.DARKLY_BIN_MODIFIED }} in
+            1)
+              echo "Update required"
+              sed -i "s/\$version/${{ env.RELEASE_VERSION }}/" $GITHUB_WORKSPACE/.github/assets/PKGCHECK.template
+              sed -i "s/\$update-required/true/" $GITHUB_WORKSPACE/.github/assets/PKGCHECK.template
+              sed -i "s/\$last-checked/$(date '+%Y-%m-%d %H:%M:%S')/" $GITHUB_WORKSPACE/.github/assets/PKGCHECK.template
+
+              if [ -f  /tmp/.darklybin-build ]; then
+                sudo -u builduser bash -c 'cd /tmp/darkly-bin; git remote add aur "ssh://aur@aur.archlinux.org/darkly-bin.git"; \
+                git config --global user.name ${{ env.GIT_USER}}
+                git config --global user.email ${{ env.GIT_EMAIL}}
+                git add -fv PKGBUILD .SRCINFO && git commit -m "[GitHub DeltaCopy/darkly-bin-aur-ci]: Version ${{ env.RELEASE_VERSION }}" && git push -v aur master'
+              fi
+            ;;
+            0)
+              echo "Update not required"
+              sed -i "s/\$version/${{ env.RELEASE_VERSION }}/" $GITHUB_WORKSPACE/.github/assets/PKGCHECK.template
+              sed -i "s/\$update-required/false/" $GITHUB_WORKSPACE/.github/assets/PKGCHECK.template
+              sed -i "s/\$last-checked/$(date '+%Y-%m-%d %H:%M:%S')/" $GITHUB_WORKSPACE/.github/assets/PKGCHECK.template
+
+            ;;
+            *)
+              echo "Invalid response"
+              exit 1
+          esac
+
+          cp $GITHUB_WORKSPACE/.github/assets/PKGCHECK.template $GITHUB_WORKSPACE/.pkgcheck.yml
+
+          git config user.name $GIT_USER
+          git config user.email ecto1@duck.com
+          git add $GITHUB_WORKSPACE/.pkgcheck.yml
+          git commit --allow-empty -m "[Darkly-bin AUR CI]: Update PKGBUILD"
+          git push --force -v
+

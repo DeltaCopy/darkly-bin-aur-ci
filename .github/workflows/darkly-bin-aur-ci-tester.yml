@@ -64,6 +64,7 @@ jobs:
     steps:
       - name: System update
         run: pacman -Syu --noconfirm
+        
       - name: Install sudo, git and compile dependencies
         run: |
           # openssh required for creating the ssh aur config
