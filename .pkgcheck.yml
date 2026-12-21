@@ -4,5 +4,5 @@ package:
     url: https://aur.archlinux.org/packages/darkly-bin
     source: https://github.com/Bali10050/Darkly
     version: 0.6.0
-    update-required: true
-    last-checked: 2026-12-21 13:46:29
+    update-required: false
+    last-checked: 2026-12-21 13:49:04
