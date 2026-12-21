@@ -147,7 +147,7 @@ jobs:
           echo "DARKLY_BIN_MODIFIED=$(git -C /tmp/darkly-bin status -s PKGBUILD | wc -l)" >> "$GITHUB_ENV"
       - name: Check update required
         run: |
-          case env.DARKLY_BIN_MODIFIED in
+          case ${{ env.DARKLY_BIN_MODIFIED }} in
             1)
               echo "Update required"
             ;;
