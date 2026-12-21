@@ -1,8 +1,6 @@
 # Build Darkly and publish release
 name: Darkly-bin AUR CI
-on:
-  schedule:
-    - cron: "0 00 * * *" # At 00:00 daily
+on: workflow_dispatch
 env:
   AUR_DARKLY_BIN_REPO: https://aur.archlinux.org/darkly-bin.git
   GIT_USER: DeltaCopy
