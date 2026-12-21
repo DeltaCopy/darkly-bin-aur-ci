@@ -129,8 +129,10 @@ jobs:
           sed -i 's/${sha256sums}/'${sha256sum_darkly_bin}'/' /tmp/darkly-bin/.SRCINFO && cp /tmp/darkly-bin/.SRCINFO $GITHUB_WORKSPACE
           chown -R builduser:builduser /tmp/darkly-bin
 
-          git config --global user.name $GIT_USER
-          git config --global user.email ecto1@duck.com
+          ls -lar $GITHUB_WORKSPACE
+
+          git config user.name $GIT_USER
+          git config user.email ecto1@duck.com
           git add $GITHUB_WORKSPACE/PKGBUILD
           git add $GITHUB_WORKSPACE/.SRCINFO
           git commit --allow-empty -m "[Darkly-bin AUR CI]: Update PKGBUILD"
