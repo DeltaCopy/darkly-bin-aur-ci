@@ -163,7 +163,7 @@ jobs:
                 update-required: true
               EOF
             ;;
-            2)
+            0)
               echo "Update not required"
                cat >$GITHUB_WORKSPACE/.package.conf << EOF
                 name: darkly-bin
