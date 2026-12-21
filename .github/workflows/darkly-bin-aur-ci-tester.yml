@@ -157,7 +157,7 @@ jobs:
           case ${{ env.DARKLY_BIN_MODIFIED }} in
             1)
               echo "Update required"
-              cat >$GITHUB_WORKSPACE/.package.conf << EOF
+              cat << EOF > .package.conf
                 name: darkly-bin
                 type: aur
                 version: ${{ needs.GetLatestVersion.outputs.VERSION }}
@@ -166,7 +166,7 @@ jobs:
             ;;
             0)
               echo "Update not required"
-               cat >$GITHUB_WORKSPACE/.package.conf << EOF
+               cat << EOF > .package.conf
                 name: darkly-bin
                 type: aur
                 version: ${{ needs.GetLatestVersion.outputs.VERSION }}
