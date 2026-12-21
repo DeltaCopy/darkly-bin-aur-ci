@@ -126,13 +126,16 @@ jobs:
 
           sha256sum_darkly_bin=$(curl -Ls  https://github.com/$REPO_DEV/$REPO_NAME/releases/download/v${latest_tag}/darkly-${latest_tag}-x86_64.pkg.zst | sha256sum | awk {'print $1'})
 
-          sed -i 's/${sha256sums}/'${sha256sum_darkly_bin}'/' /tmp/darkly-bin/PKGBUILD && cp /tmp/darkly-bin/PKGBUILD $GITHUB_WORKSPACE
-          sed -i 's/${sha256sums}/'${sha256sum_darkly_bin}'/' /tmp/darkly-bin/.SRCINFO && cp /tmp/darkly-bin/.SRCINFO $GITHUB_WORKSPACE
+          git clone $GITHUB_REPOSITORY $GITHUB_WORKSPACE/export
+
+          sed -i 's/${sha256sums}/'${sha256sum_darkly_bin}'/' /tmp/darkly-bin/PKGBUILD && cp /tmp/darkly-bin/PKGBUILD $GITHUB_WORKSPACE/export
+          sed -i 's/${sha256sums}/'${sha256sum_darkly_bin}'/' /tmp/darkly-bin/.SRCINFO && cp /tmp/darkly-bin/.SRCINFO $GITHUB_WORKSPACE/export
           chown -R builduser:builduser /tmp/darkly-bin
 
-          cd $GITHUB_WORKSPACE
 
-          ls -lart
+          cd $GITHUB_WORKSPACE/export
+
+          ls -lart 
 
           git config user.name $GIT_USER
           git config user.email ecto1@duck.com
