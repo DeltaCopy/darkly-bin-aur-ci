@@ -6,6 +6,7 @@ env:
   REPO_NAME: darkly
   GIT_USER: DeltaCopy
   GIT_EMAIL: ecto1@duck.com
+  AUR_DARKLY_BIN_REPO: https://aur.archlinux.org/darkly-bin.git
 jobs:
   GetLatestVersion:
     runs-on: ubuntu-latest

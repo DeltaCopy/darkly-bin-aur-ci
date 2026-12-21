@@ -2,7 +2,6 @@
 name: Darkly-bin AUR CI Manual
 on: workflow_dispatch
 env:
-  AUR_DARKLY_REPO: https://aur.archlinux.org/darkly.git
   AUR_DARKLY_BIN_REPO: https://aur.archlinux.org/darkly-bin.git
   GIT_USER: DeltaCopy
   GIT_EMAIL: 7x0bb03yq@mozmail.com
