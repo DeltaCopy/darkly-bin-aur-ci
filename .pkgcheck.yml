@@ -3,6 +3,6 @@ package:
     type: aur
     url: https://aur.archlinux.org/packages/darkly-bin
     source: https://github.com/Bali10050/Darkly
-    version: $version
-    update-required: $update-required
-    last-checked: 2026-12-21 13:21:37
+    version: 0.6.0
+    update-required: true
+    last-checked: 2026-12-21 13:34:28
