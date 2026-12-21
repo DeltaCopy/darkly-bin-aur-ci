@@ -36,7 +36,6 @@ jobs:
 
       - name: Update README
         run: |
-          ls -lart $GITHUB_WORKSPACE
           echo ${{ steps.step_version.outputs.VERSION }}
           cat << EOF > README.md
             # darkly-bin-aur-ci
@@ -63,10 +62,10 @@ jobs:
     needs: GetLatestVersion
     container: archlinux:latest
     steps:
-      - name: Checkout local
-        uses: actions/checkout@v6.0.2
-        with:
-          repository: ${{ github.repository }}
+      # - name: Checkout local
+      #   uses: actions/checkout@v6.0.2
+      #   with:
+      #     repository: ${{ github.repository }}
 
       - name: System update
         run: pacman -Syu --noconfirm
