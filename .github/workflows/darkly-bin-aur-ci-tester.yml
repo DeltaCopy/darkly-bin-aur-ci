@@ -1,5 +1,5 @@
-# Test build Darkly
-name: Test Build
+# Test build Darkly-bin
+name: Darkly-bin AUR Test Build
 on: workflow_dispatch
 env:
   REPO_DEV: Bali10050
