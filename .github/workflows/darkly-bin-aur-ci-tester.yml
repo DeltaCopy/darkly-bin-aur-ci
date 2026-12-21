@@ -36,6 +36,7 @@ jobs:
 
       - name: Update README
         run: |
+          ls -lart $GITHUB_WORKSPACE
           echo ${{ steps.step_version.outputs.VERSION }}
           cat << EOF > README.md
             # darkly-bin-aur-ci
