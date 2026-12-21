@@ -129,7 +129,7 @@ jobs:
           sed -i 's/${sha256sums}/'${sha256sum_darkly_bin}'/' /tmp/darkly-bin/.SRCINFO && cp /tmp/darkly-bin/.SRCINFO $GITHUB_WORKSPACE
           chown -R builduser:builduser /tmp/darkly-bin
 
-          cd $GITHUB_WORKSPACE
+          ls -lart $GITHUB_WORKSPACE
 
           git config user.name $GIT_USER
           git config user.email ecto1@duck.com
