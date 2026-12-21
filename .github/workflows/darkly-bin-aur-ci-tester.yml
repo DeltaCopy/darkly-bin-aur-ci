@@ -77,7 +77,6 @@ jobs:
 
       - name: Setup build user
         run: |
-          ls -lart $GITHUB_WORKSPACE
           useradd --create-home --shell /bin/bash builduser -m # Create the builduser
           passwd -d builduser # Delete the buildusers password
           printf 'builduser ALL=(ALL) ALL\n' | tee -a /etc/sudoers # Allow the builduser passwordless sudo
@@ -130,6 +129,8 @@ jobs:
           sed -i 's/${sha256sums}/'${sha256sum_darkly_bin}'/' /tmp/darkly-bin/PKGBUILD && cp /tmp/darkly-bin/PKGBUILD $GITHUB_WORKSPACE
           sed -i 's/${sha256sums}/'${sha256sum_darkly_bin}'/' /tmp/darkly-bin/.SRCINFO && cp /tmp/darkly-bin/.SRCINFO $GITHUB_WORKSPACE
           chown -R builduser:builduser /tmp/darkly-bin
+
+          ls -lart $GITHUB_WORKSPACE
 
           git config user.name $GIT_USER
           git config user.email ecto1@duck.com
