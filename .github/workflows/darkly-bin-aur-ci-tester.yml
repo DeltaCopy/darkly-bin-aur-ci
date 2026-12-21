@@ -154,17 +154,18 @@ jobs:
           echo "DARKLY_BIN_MODIFIED=$(git -C /tmp/darkly-bin status -s PKGBUILD | wc -l)" >> "$GITHUB_ENV"
       - name: Check update required
         run: |
+          echo ${{ env.RELEASE_VERSION }}
           case ${{ env.DARKLY_BIN_MODIFIED }} in
             1)
               echo "Update required"
               sed "s/\$version/${{ env.RELEASE_VERSION }}/" $GITHUB_WORKSPACE/.github/assets/PKGCHECK.template > .pkgcheck.yml
-              sed "s/\$update-required/true/" $GITHUB_WORKSPACE/.github/assets/PKGCHECK.template > .pkgcheck.yml
+              sed 's/$update-required/true/' $GITHUB_WORKSPACE/.github/assets/PKGCHECK.template > .pkgcheck.yml
               sed "s/\$last-checked/$(date '+%Y-%m-%d %H:%M:%S')/" $GITHUB_WORKSPACE/.github/assets/PKGCHECK.template > .pkgcheck.yml
             ;;
             0)
               echo "Update not required"
               sed "s/\$version/${{ env.RELEASE_VERSION }}/" $GITHUB_WORKSPACE/.github/assets/PKGCHECK.template > .pkgcheck.yml
-              sed "s/\$update-required/false/" $GITHUB_WORKSPACE/.github/assets/PKGCHECK.template > .pkgcheck.yml
+              sed 's/\$update-required/false/' $GITHUB_WORKSPACE/.github/assets/PKGCHECK.template > .pkgcheck.yml
               sed "s/\$last-checked/$(date '+%Y-%m-%d %H:%M:%S')/" $GITHUB_WORKSPACE/.github/assets/PKGCHECK.template > .pkgcheck.yml
         
             ;;
