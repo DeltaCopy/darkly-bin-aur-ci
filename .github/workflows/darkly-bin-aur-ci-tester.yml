@@ -157,21 +157,21 @@ jobs:
           case ${{ env.DARKLY_BIN_MODIFIED }} in
             1)
               echo "Update required"
-              cat << EOF > .package.conf
+              cat <<'EOF' > .package.conf
                 name: darkly-bin
                 type: aur
                 version: ${{ needs.GetLatestVersion.outputs.VERSION }}
                 update-required: true
-              EOF
+            EOF
             ;;
             0)
               echo "Update not required"
-               cat << EOF > .package.conf
-                name: darkly-bin
-                type: aur
-                version: ${{ needs.GetLatestVersion.outputs.VERSION }}
-                update-required: false
-              EOF
+          cat <<'EOF' > .package.conf
+              name: darkly-bin
+              type: aur
+              version: ${{ needs.GetLatestVersion.outputs.VERSION }}
+              update-required: false
+          EOF
             ;;
             *)
               echo "Invalid response"
