@@ -158,6 +158,7 @@ jobs:
               echo "Update required"
               cat >$GITHUB_WORKSPACE/.package.conf << EOF
                 name: darkly-bin
+                type: aur
                 version: ${{ needs.GetLatestVersion.outputs.VERSION }}
                 update-required: true
               EOF
@@ -166,6 +167,7 @@ jobs:
               echo "Update not required"
                cat >$GITHUB_WORKSPACE/.package.conf << EOF
                 name: darkly-bin
+                type: aur
                 version: ${{ needs.GetLatestVersion.outputs.VERSION }}
                 update-required: false
               EOF
