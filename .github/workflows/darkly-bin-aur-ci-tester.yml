@@ -132,10 +132,11 @@ jobs:
 
           cd $GITHUB_WORKSPACE
 
+          ls -lart
+
           git config user.name $GIT_USER
           git config user.email ecto1@duck.com
-          git add $GITHUB_WORKSPACE/PKGBUILD
-          git add $GITHUB_WORKSPACE/.SRCINFO
+          git add PKGBUILD .SRCINFO
           git commit --allow-empty -m "[Darkly-bin AUR CI]: Update PKGBUILD"
           git push --force -v
 
