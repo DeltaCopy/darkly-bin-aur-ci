@@ -32,34 +32,6 @@ jobs:
 
           echo "VERSION=$tagname" >> "$GITHUB_OUTPUT"
 
-      - name: Checkout local
-        uses: actions/checkout@v6.0.2
-        with:
-          repository: ${{ github.repository }}
-
-      - name: Update README
-        run: |
-          echo ${{ steps.step_version.outputs.VERSION }}
-          cat << EOF > README.md
-            # darkly-bin-aur-ci
-
-            Scheduled pipeline to publish updated PKGBUILD for darkly-bin AUR package.
-
-            Upstream repository: https://github.com/Bali10050/Darkly
-
-            AUR package: https://aur.archlinux.org/packages/darkly-bin
-
-            [![Darkly-bin AUR CI](https://github.com/DeltaCopy/darkly-bin-aur-ci/actions/workflows/darkly-bin-aur-ci.yml/badge.svg)](https://github.com/DeltaCopy/darkly-bin-aur-ci/actions/workflows/darkly-bin-aur-ci.yml)
-
-
-            ## Latest version
-            <img src="https://img.shields.io/badge/darkly-${{ steps.step_version.outputs.VERSION }}-orange" alt="darkly-${{ steps.step_version.outputs.VERSION }}">
-          EOF
-          git config --global user.name $GIT_USER
-          git config --global user.email ecto1@duck.com
-          git add README.md
-          git commit --allow-empty -m "[Darkly-bin AUR CI]: Update version"
-          git push --force -v
   UpdatePackages:
     runs-on: ubuntu-latest
     needs: GetLatestVersion
