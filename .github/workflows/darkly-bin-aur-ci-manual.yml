@@ -29,6 +29,7 @@ jobs:
           tagname=$(echo $latest_tag | sed 's/v//')
 
           echo "VERSION=$tagname" >> "$GITHUB_OUTPUT"
+
   UpdatePackages:
     runs-on: ubuntu-latest
     needs: GetLatestVersion
