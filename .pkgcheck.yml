@@ -5,4 +5,4 @@ package:
     source: https://github.com/Bali10050/Darkly/releases/download/v0.6.3/darkly-$verison-x86_64.pkg.zst
     version: 0.6.3
     update-required: false
-    last-checked: 2026-12-28 04:31:45
+    last-checked: 2026-12-29 05:45:44
