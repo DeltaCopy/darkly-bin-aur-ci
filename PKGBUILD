@@ -20,7 +20,7 @@ source=(
 )
 
 sha256sums=(
-  '0019dfc4b32d63c1392aa264aed2253c1e0c2fb09216f8e2cc269bbfb8bb49b5'
+  'c9964ad17ae32c382e9e9ad6c507ae209c2398410e6c7cf681ceaa029b3512df'
 )
 
 # KF6/Qt6
