@@ -2,7 +2,7 @@ package:
     name: darkly-bin
     type: aur
     url: https://aur.archlinux.org/packages/darkly-bin
-    source: https://github.com/Bali10050/Darkly/releases/download/v0.6.4/darkly-$verison-x86_64.pkg.zst
-    version: 0.6.4
-    update-required: false
-    last-checked: 2026-12-31 04:51:51
+    source: https://github.com/Bali10050/Darkly/releases/download/v0.7.0/darkly-$verison-x86_64.pkg.zst
+    version: 0.7.0
+    update-required: true
+    last-checked: 2027-01-01 05:09:06
