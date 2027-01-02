@@ -4,5 +4,5 @@ package:
     url: https://aur.archlinux.org/packages/darkly-bin
     source: https://github.com/Bali10050/Darkly/releases/download/v0.7.0/darkly-$verison-x86_64.pkg.zst
     version: 0.7.0
-    update-required: true
-    last-checked: 2027-01-01 05:09:06
+    update-required: false
+    last-checked: 2027-01-02 04:40:59
